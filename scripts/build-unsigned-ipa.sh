@@ -53,6 +53,8 @@ mkdir -p "$STAGE/Payload"
 # lấy thư viện từ Developer Disk Image trên máy thật; giữ WebDriverAgentLib trong PlugIns.
 cp -R "$APP" "$STAGE/Payload/"
 rm -rf "$STAGE/Payload/$SCHEME-Runner.app/Frameworks"
+# Bỏ ký hiệu gỡ lỗi .dSYM: iPhone không dùng; Sideloadly không ký được file DWARF và dừng (code -69/-40).
+find "$STAGE/Payload" -name "*.dSYM" -type d -prune -exec rm -rf {} +
 python3 "$KIT_DIR/scripts/agent_ipa.py" set-info "$STAGE/Payload/$SCHEME-Runner.app" \
   --display-name "$AGENT_DISPLAY_NAME" --version "$AGENT_VERSION"
 
